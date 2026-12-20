@@ -172,7 +172,7 @@ app.get("/api/predictions/:code", async (req, res) => {
             };
         });
 
-        res.json({ station: code, trains: trains.slice(0, 5), summary });
+        res.json({ station: code, trains, summary });
     } catch (err) {
         console.log(`Error in /api/predictions: ${err.message}`);
         res.status(502).json({
