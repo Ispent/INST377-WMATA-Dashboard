@@ -21,4 +21,4 @@ These saved readings are then turned into statistics and is charted to show serv
 
 # Developer Manual
 
-https://github.com/Ispent/INST377-WMATA-Dashboard/tree/main/docs
+https://github.com/Ispent/INST377-WMATA-Dashboard/blob/main/docs/devman.md
