@@ -218,3 +218,11 @@ main.narrow {
     position: relative;
     height: 300px;
 }
+
+.about {
+    margin-top: 8px;
+}
+
+.aboutl {
+    padding-left: 20px;
+}

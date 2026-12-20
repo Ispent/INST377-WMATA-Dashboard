@@ -223,7 +223,7 @@ app.post("/api/readings", async (req, res) => {
     }
 });
 
-// GET readings/:code — saved history for one station
+// GET readings/:code — saves history for one station
 app.get("/api/readings/:code", async (req, res) => {
     const code = req.params.code.toUpperCase();
     if (!STATION_PATTERN.test(code)) {

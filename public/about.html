@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>About | Metro Reliability</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+
+    <body>
+        <header class="site-header">
+            <div class="inner">
+                <a class="brand" href="index.html">Metro Reliability</a>
+                <nav class="site-nav">
+                    <a href="index.html">Home</a>
+                    <a href="station.html">Stations</a>
+                    <a href="about.html" class="active">About</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="narrow">
+            <h1>About</h1>
+
+            <section class="card">
+                <h2 class="about">What it is</h2>
+                <p>
+                    A dashboard for the DC Metro. It shows live alerts for every
+                    line and the next trains at any station. Each time the
+                    station's board refreshes, the app saves the wait time and
+                    the gap between trains, building a reliability history for
+                    that station over time.
+                </p>
+
+                <h2>Who it's for</h2>
+                <p>
+                    The main purpose was to create a tool for commuters who
+                    wants more information about their normal route, alongside
+                    for finding patterns of unstability of service.
+                </p>
+
+                <h2>Built with</h2>
+                <ul class="aboutl">
+                    <li>WMATA Developer API for live data</li>
+                    <li>Supabase to store saved readings</li>
+                    <li>Node.js and Express, deployed on Vercel</li>
+                    <li>Chart.js and Tom Select on the front end</li>
+                </ul>
+
+                <h2>Team</h2>
+                <p>Seunghak Lee - INST 377, University of Maryland</p>
+
+                <p class="muted">
+                    Official map and trip planner:
+                    <a href="https://www.wmata.com" target="_blank">wmata.com</a
+                    >.
+                </p>
+            </section>
+        </main>
+
+        <footer class="site-footer">Data: WMATA Developer API</footer>
+    </body>
+</html>
