@@ -128,6 +128,124 @@ app.get("/api/stations", async (req, res) => {
     }
 });
 
+// GET predictions/:code - next 5 trains plus a per-line summary : WMATA
+app.get("/api/predictions/:code", async (req, res) => {
+    const code = req.params.code.toUpperCase();
+    if (!STATION_PATTERN.test(code)) {
+        res.status(400).json({ message: "Invalid station code" });
+        return;
+    }
+
+    try {
+        const data = await wmata(
+            `/StationPrediction.svc/json/GetPrediction/${code}`,
+        );
+
+        // passenger trains only, soonest first
+        const trains = data.Trains.filter((t) => LINES[t.Line])
+            .map((t) => ({
+                line: t.Line,
+                destination: t.DestinationName || t.Destination,
+                cars: t.Car,
+                min: t.Min,
+                minutes: minutesAway(t.Min),
+                track: t.Group,
+            }))
+            // non-numbers should be moved down to the bottom
+            .sort((a, b) => (a.minutes ?? 999) - (b.minutes ?? 999));
+
+        // group by line and direction
+        const groups = {};
+        trains.forEach((t) => {
+            if (t.minutes == null) return;
+            const key = `${t.line}-${t.track}`;
+            (groups[key] = groups[key] || []).push(t.minutes);
+        });
+
+        const summary = Object.entries(groups).map(([key, mins]) => {
+            const [line, track] = key.split("-");
+            return {
+                line,
+                track,
+                nextMin: mins[0],
+                gapMin: mins.length > 1 ? mins[1] - mins[0] : null,
+            };
+        });
+
+        res.json({ station: code, trains: trains.slice(0, 5), summary });
+    } catch (err) {
+        console.log(`Error in /api/predictions: ${err.message}`);
+        res.status(502).json({
+            message: "Could not load predictions from WMATA",
+        });
+    }
+});
+
+// POST readings - saves the station summary per line to supabase
+app.post("/api/readings", async (req, res) => {
+    const stationCode = String(req.body.stationCode || "").toUpperCase();
+    const summary = Array.isArray(req.body.summary) ? req.body.summary : [];
+
+    if (!STATION_PATTERN.test(stationCode)) {
+        res.status(400).json({ message: "Invalid station code" });
+        return;
+    }
+
+    // transforms summary to fit database
+    const rows = summary
+        .filter(
+            (s) =>
+                LINES[s.line] && Number.isInteger(s.nextMin) && s.nextMin >= 0,
+        )
+        .map((s) => ({
+            station_code: stationCode,
+            line: s.line,
+            track: String(s.track || ""),
+            next_min: s.nextMin,
+            gap_min:
+                Number.isInteger(s.gapMin) && s.gapMin >= 0 ? s.gapMin : null,
+        }));
+
+    // incase nothing pulled
+    if (rows.length === 0) {
+        res.json({ saved: 0 });
+        return;
+    }
+
+    // if anything goes wrong on pushing, jump to error, else push to db
+    const { error } = await supabase.from("readings").insert(rows);
+
+    if (error) {
+        console.log(`Error in POST /api/readings: ${JSON.stringify(error)}`);
+        res.status(500).json({ message: "Could not save readings" });
+    } else {
+        res.json({ saved: rows.length });
+    }
+});
+
+// GET readings/:code — saved history for one station
+app.get("/api/readings/:code", async (req, res) => {
+    const code = req.params.code.toUpperCase();
+    if (!STATION_PATTERN.test(code)) {
+        res.status(400).json({ message: "Invalid station code" });
+        return;
+    }
+
+    const { data, error } = await supabase
+        .from("readings")
+        .select("created_at, line, track, next_min, gap_min")
+        .eq("station_code", code)
+        .order("created_at", { ascending: false })
+        .limit(500);
+
+    if (error) {
+        console.log(`Error in GET /api/readings: ${JSON.stringify(error)}`);
+        res.status(500).json({ message: "Could not load readings" });
+    } else {
+        res.json(data.reverse()); // oldest first for charting
+    }
+});
+
 // end
 if (!process.env.VERCEL) {
     app.listen(port, () => {
