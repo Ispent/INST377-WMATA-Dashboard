@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Station | Metro Reliability Dashboard</title>
+
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/tom-select@2.7.0/dist/css/tom-select.css"
+        />
+        <link rel="stylesheet" href="styles.css" />
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/tom-select@2.7.0/dist/js/tom-select.complete.min.js"
+            defer
+        ></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
+            defer
+        ></script>
+        <script src="common.js" defer></script>
+        <script src="station.js" defer></script>
+    </head>
+
+    <body>
+        <header class="site-header">
+            <div class="inner">
+                <a class="brand" href="index.html">Metro Reliability</a>
+                <nav class="site-nav">
+                    <a href="index.html">Home</a>
+                    <a href="station.html" class="active">Stations</a>
+                    <a href="about.html">About</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <div class="station-top">
+                <div>
+                    <h1 class="page-title" id="stationName">Pick a station</h1>
+                    <p class="muted" id="stationLines"></p>
+                </div>
+                <div class="search-wrap small">
+                    <select id="stationSearch"></select>
+                </div>
+            </div>
+
+            <div id="stationContent" hidden>
+                <section class="board">
+                    <div class="board-head">
+                        <div class="dir-filter" id="dirFilter"></div>
+                        <span>Next trains</span>
+                        <span class="board-updated" id="boardUpdated"></span>
+                    </div>
+                    <table class="board-table">
+                        <thead>
+                            <tr>
+                                <th>LN</th>
+                                <th>CAR</th>
+                                <th>DEST</th>
+                                <th class="right">MIN</th>
+                            </tr>
+                        </thead>
+                        <tbody id="boardBody">
+                            <tr>
+                                <td colspan="4" class="board-empty">
+                                    Loading…
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <h2 class="section-title">Reliability at this station</h2>
+                <div class="stat-grid">
+                    <div class="stat">
+                        <span class="stat-value" id="statWait">–</span
+                        ><span class="stat-label">Avg wait (min)</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="statGap">–</span
+                        ><span class="stat-label"
+                            >Avg gap between trains (min)</span
+                        >
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="statMaxGap">–</span
+                        ><span class="stat-label">Longest gap seen (min)</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="statCount">–</span
+                        ><span class="stat-label">Readings saved</span>
+                    </div>
+                </div>
+
+                <section class="card">
+                    <h3 class="card-title">
+                        Gap between trains over time, by line
+                    </h3>
+                    <div class="chart-wrap">
+                        <canvas id="gapChart"></canvas>
+                    </div>
+                    <p class="status-msg" id="chartMsg" hidden></p>
+                </section>
+            </div>
+
+            <p class="status-msg" id="pickMsg">
+                Search for a station above to see its next trains.
+            </p>
+        </main>
+
+        <footer class="site-footer">Data: WMATA Developer API.</footer>
+    </body>
+</html>

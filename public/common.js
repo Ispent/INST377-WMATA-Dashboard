@@ -48,7 +48,8 @@ async function initStationSearch(selectId, currentCode) {
         render: {
             option: (item) =>
                 `<div>${escapeHtml(item.text)} <span class="line-dots">${lineDots(item.lines)}</span></div>`,
-            item: (item) => `<div>${escapeHtml(item.text)}</div>`,
+            item: (item) =>
+                `<div>${escapeHtml(item.text)} <span class="line-dots">${lineDots(item.lines)}</span></div>`,
         },
         onChange: (value) => {
             if (value && value !== currentCode) {

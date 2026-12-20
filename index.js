@@ -128,7 +128,7 @@ app.get("/api/stations", async (req, res) => {
     }
 });
 
-// GET predictions/:code - next 5 trains plus a per-line summary : WMATA
+// GET predictions/:code - next trains plus a per-line summary : WMATA
 app.get("/api/predictions/:code", async (req, res) => {
     const code = req.params.code.toUpperCase();
     if (!STATION_PATTERN.test(code)) {
