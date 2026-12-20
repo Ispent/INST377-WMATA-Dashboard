@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Metro Reliability Dashboard</title>
+
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/tom-select@2.7.0/dist/css/tom-select.css"
+        />
+        <link rel="stylesheet" href="styles.css" />
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/tom-select@2.7.0/dist/js/tom-select.complete.min.js"
+            defer
+        ></script>
+        <script src="common.js" defer></script>
+        <script src="home.js" defer></script>
+    </head>
+
+    <body>
+        <header class="site-header">
+            <div class="inner">
+                <a class="brand" href="index.html"> Metro Reliability</a>
+                <nav class="site-nav">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="station.html">Stations</a>
+                    <a href="about.html">About</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <h1>How's the Metro running right now?</h1>
+                <p class="muted">
+                    Live arrivals and service alerts for DC Metro, plus a
+                    reliability history built from every board you check.
+                </p>
+                <div class="search-wrap">
+                    <select id="stationSearch"></select>
+                </div>
+            </section>
+
+            <h2 class="section-title">Line status</h2>
+            <div class="status-grid" id="statusGrid">
+                <p class="status-msg">Loading line status…</p>
+            </div>
+        </main>
+
+        <footer class="site-footer">Data: WMATA Developer API</footer>
+    </body>
+</html>

@@ -1,0 +1,304 @@
+:root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --ink: #1b1f24;
+    --muted: #5f6b7a;
+    --border: #dde1e6;
+    --header: #1b2430;
+    --accent: #009cde;
+    --ok: #1a7f37;
+    --warn: #b35900;
+    --danger: #d6453d;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+    --board-bg: #111418;
+    --board-ink: #f5f1e6;
+    --board-amber: #ffb000;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+}
+
+a {
+    color: var(--accent);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+    background: var(--header);
+    color: #fff;
+}
+
+.site-header .inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--header);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.site-nav {
+    display: flex;
+    gap: 4px;
+}
+
+.site-nav a {
+    color: #c9d1db;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.site-nav a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.site-nav a.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- Layout ---------- */
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px 48px;
+}
+
+main.narrow {
+    max-width: 760px;
+}
+
+.page-title {
+    margin: 0 0 4px;
+    font-size: 1.75rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    margin: 32px 0 12px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.small {
+    font-size: 0.85rem;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+}
+
+.card-title {
+    margin: 0 0 12px;
+    font-size: 1rem;
+}
+
+.status-msg {
+    color: var(--muted);
+}
+
+.status-msg.error {
+    color: var(--danger);
+}
+
+.site-footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 20px;
+}
+
+/* ---------- Line markers ---------- */
+
+.line-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.line-dots {
+    display: inline-flex;
+    gap: 3px;
+    margin-left: 6px;
+}
+
+.line-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+/* ---------- Home ---------- */
+
+.hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px;
+}
+
+.hero h1 {
+    margin: 0 0 6px;
+    font-size: 2rem;
+}
+
+.hero p {
+    margin: 0 0 20px;
+    max-width: 620px;
+}
+
+.search-wrap {
+    max-width: 480px;
+}
+
+.search-wrap.small {
+    width: 320px;
+    max-width: 100%;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+.status-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+}
+
+.status-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    flex: 1;
+}
+
+.status-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+
+.status-pill.ok {
+    background: #e3f4e8;
+    color: var(--ok);
+}
+
+.status-pill.warn {
+    background: #fff1dc;
+    color: var(--warn);
+}
+
+.status-ok {
+    margin: 12px 0 0;
+    color: var(--ok);
+    font-weight: 500;
+}
+
+.alert-text {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+}
+
+.alert-type {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--warn);
+    margin-right: 6px;
+}
+
+/* ---------- About ---------- */
+
+.prose h2 {
+    font-size: 1.1rem;
+    margin: 24px 0 8px;
+}
+
+.prose h2:first-child {
+    margin-top: 0;
+}
+
+.prose p,
+.prose li {
+    color: #333b45;
+}
+
+/* ---------- Tom Select tweaks ---------- */
+
+.ts-control {
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 1rem;
+}
