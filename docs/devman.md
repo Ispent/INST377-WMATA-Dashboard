@@ -34,7 +34,7 @@ docs/             Copy of this manual
 1. **Install Node.js 18 or newer**
 2. **Clone the repo alongside any and all dependencies**
     ```
-    git clone https://github.com/lspent/INST377-WMATA-Dashboard.git
+    git clone https://github.com/Ispent/INST377-WMATA-Dashboard.git
     cd INST377-WMATA-Dashboard
     npm install
     ```
@@ -85,7 +85,7 @@ Every change you make to **index.js** will require a restart
 **Vercel**
 
 1. Import the repo onto Vercel
-2. Add on the enviormental variables during initiation
+2. Add the environment variables during initiation
 
 This ensures that every push to the main branch ensures it reflects automatically
 
@@ -99,13 +99,13 @@ There are no automatic tests, besides testing the GET endpoints in your browser:
 - http://localhost:3000/api/readings/A01,C01 → saved readings (`[]` if none yet)
 
 To test the POST endpoint, wait 30 seconds after loading up a station page, and ensure
-the rows show up on the Supabase's table
+the rows show up in the Supabase table
 
 ## API
 
 All the endpoints utilized in this app will reply in a JSON format.
 Station Codes are the codes used by WMATA like "A09", with transfer stations with multiple codes
-joined together witha comma, such as metro center
+joined together with a comma, such as Metro Center
 
 ### `GET /api/alerts`
 
@@ -198,7 +198,7 @@ The latest 500 saved readings for one station, oldest first. Used by the reliabi
 - **Readings are only saved if the page is live** - As there is no background loading, we are unable to account
   for any gaps in recording time because the page is not loaded
 - **Duplicate Requests** - The page does not account for traffic from multiple people, as both readings will be saved
-- **No write protections** - There isn't technically any protection from anyone tring to inject bad data onto the POST endpoint
+- **No write protections** - There isn't technically any protection from anyone trying to inject bad data onto the POST endpoint
 - **Limitation of Gaps** - Only basing our reliability on the average gap between trains may not result in the most accurate representation
   and may not account for delays and such well.
 - **No Tests**
@@ -208,5 +208,5 @@ The latest 500 saved readings for one station, oldest first. Used by the reliabi
 - Automate the collection of data, have readings be saved on a schedule so history is not based on visitors.
 - Better precise controls over the chart, with filters based off the hour/day of week
 - Inclusion of Elevator and Escalator outages as a part of accessibility awareness
-- Bus predicitons and alerts
+- Bus predictions and alerts
 - More statistics based testing for the reliability of lines/trains/stations.

@@ -1,17 +1,17 @@
 {
-  "name": "inst377-week13-sampleapp-fa26",
+  "name": "inst377-wmata-dashboard",
   "version": "1.0.0",
-  "description": "Week 13 Sample app for Vercel Deployment",
-  "homepage": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26#readme",
+  "description": "Metro Reliability Dashboard: live WMATA arrivals, service alerts, and station reliability history",
+  "homepage": "https://github.com/Ispent/INST377-WMATA-Dashboard#readme",
   "bugs": {
-    "url": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26/issues"
+    "url": "https://github.com/Ispent/INST377-WMATA-Dashboard/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anmoldash98/inst377-week13-sampleapp-fa26.git"
+    "url": "git+https://github.com/Ispent/INST377-WMATA-Dashboard.git"
   },
   "license": "ISC",
-  "author": "Anmol Dash",
+  "author": "Seunghak Lee",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {

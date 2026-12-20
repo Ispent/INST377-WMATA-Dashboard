@@ -5,7 +5,7 @@
 ## Description
 
 The Metro Reliability Dashboard is a web app for the Metro system in the
-Washington DC Area. It displays any live serice alerts for each line, alongside the
+Washington DC Area. It displays any live service alerts for each line, alongside the
 information for the next trains that will be arriving at any station, with filters for direction.
 
 The app also builds its own history to determine reliability for each station. Every time the board

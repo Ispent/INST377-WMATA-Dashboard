@@ -10,7 +10,7 @@ function minLabel(min) {
     return min;
 }
 
-/*  Board  */
+// board
 
 async function loadBoard() {
     const response = await fetch(
@@ -79,7 +79,7 @@ function renderBoard() {
         })
         .join("");
 }
-/* Save + load readings */
+// save + load readings
 
 async function saveReadings(summary) {
     if (!summary || summary.length === 0) return;
@@ -194,7 +194,7 @@ function drawChart(readings) {
     });
 }
 
-/* Refresh loop */
+// refresh loop
 
 async function refresh() {
     try {
